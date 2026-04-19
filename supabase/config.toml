@@ -1,1 +1,4 @@
 project_id = "twoanmxrllwglskksswa"
+
+[functions.reconstruct-temperature]
+verify_jwt = false
