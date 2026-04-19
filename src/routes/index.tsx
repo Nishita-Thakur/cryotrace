@@ -60,14 +60,7 @@ function Dashboard() {
         transition={{ duration: 0.5 }}
         className="mb-12"
       >
-        <div className="inline-flex items-center gap-2 mb-5">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-magenta opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-magenta" />
-          </span>
-          <span className="text-xs font-semibold uppercase tracking-widest text-magenta">Live integrity monitoring</span>
-        </div>
-        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">
+        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 mt-4 text-foreground">
           Reconstruct the journey.<br />
           <span className="bg-gradient-vibrant bg-clip-text text-transparent">Audit the integrity.</span>
         </h1>
