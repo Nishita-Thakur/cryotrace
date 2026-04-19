@@ -41,12 +41,6 @@ function Dashboard() {
     }),
   }));
 
-  const stats = {
-    total: scored.length,
-    safe: scored.filter((s) => s.result.status === "Safe").length,
-    warn: scored.filter((s) => s.result.status === "Warning").length,
-    unsafe: scored.filter((s) => s.result.status === "Unsafe").length,
-  };
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 relative">
