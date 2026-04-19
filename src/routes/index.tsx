@@ -62,7 +62,7 @@ function Dashboard() {
       >
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 mt-4 text-foreground">
           Reconstruct the journey.<br />
-          <span className="bg-gradient-vibrant bg-clip-text text-transparent">Audit the integrity.</span>
+          <span className="text-primary">Audit the integrity.</span>
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
           CryoTrace fuses sparse sensor logs, GPS traces, and ambient climate data to reconstruct the likely
