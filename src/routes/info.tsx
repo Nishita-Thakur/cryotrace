@@ -7,7 +7,7 @@ export const Route = createFileRoute("/info")({
   component: InfoPage,
   head: () => ({
     meta: [
-      { title: "Vaccine Storage Info — ChainGuard" },
+      { title: "Vaccine Storage Info — CryoTrace" },
       { name: "description", content: "Reference table of required cold-chain temperatures for major vaccines and biologics." },
     ],
   }),

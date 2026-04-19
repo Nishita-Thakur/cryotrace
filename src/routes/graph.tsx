@@ -8,7 +8,7 @@ export const Route = createFileRoute("/graph")({
   component: GraphPage,
   head: () => ({
     meta: [
-      { title: "Temperature Graph — ChainGuard" },
+      { title: "Temperature Graph — CryoTrace" },
       { name: "description", content: "Visualize the inside vs outside temperature trace and safe-range excursions for each shipment." },
     ],
   }),

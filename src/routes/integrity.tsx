@@ -11,7 +11,7 @@ export const Route = createFileRoute("/integrity")({
   component: IntegrityPage,
   head: () => ({
     meta: [
-      { title: "Integrity Score Engine — ChainGuard" },
+      { title: "Integrity Score Engine — CryoTrace" },
       { name: "description", content: "Compute pharmaceutical cold-chain safety scores from sensor data, with AI-reconstructed ambient climate." },
     ],
   }),
