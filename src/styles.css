@@ -60,7 +60,7 @@
   --muted: oklch(0.96 0.01 240);
   --muted-foreground: oklch(0.48 0.04 250);
 
-  --accent: oklch(0.92 0.05 230);
+  --accent: oklch(0.92 0.05 245);
   --accent-foreground: oklch(0.22 0.08 255);
 
   --destructive: oklch(0.6 0.22 25);
@@ -88,8 +88,8 @@
   --gradient-cool: linear-gradient(135deg, oklch(0.55 0.18 230), oklch(0.38 0.18 255));
   --gradient-card: linear-gradient(180deg, oklch(1 0 0), oklch(0.985 0.005 240));
   --gradient-aurora: radial-gradient(ellipse at top left, oklch(0.55 0.18 250 / 0.18), transparent 55%),
-                     radial-gradient(ellipse at top right, oklch(0.6 0.16 220 / 0.18), transparent 55%),
-                     radial-gradient(ellipse at bottom, oklch(0.5 0.18 260 / 0.12), transparent 60%);
+                     radial-gradient(ellipse at top right, oklch(0.55 0.18 245 / 0.16), transparent 55%),
+                     radial-gradient(ellipse at bottom, oklch(0.5 0.18 255 / 0.12), transparent 60%);
 
   --shadow-soft: 0 4px 20px -4px oklch(0.32 0.16 258 / 0.2);
   --shadow-vibrant: 0 8px 32px -8px oklch(0.32 0.16 258 / 0.4), 0 2px 8px -2px oklch(0.4 0.2 250 / 0.25);
