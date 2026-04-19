@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import Papa from "papaparse";
 import { computeIntegrity, type TimePoint, type InsulationQuality } from "@/lib/integrityScore";
 import { sampleShipments } from "@/lib/sampleShipments";
-import { Calculator, Sparkles, Upload, Loader2, ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
+import { Calculator, Sparkles, Loader2, ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid } from "recharts";
 
@@ -72,7 +71,7 @@ function IntegrityPage() {
       }));
       setData(points);
       setAiSummary(json.summary || "");
-      toast.success("Temperature profile reconstructed via Gemini");
+      toast.success("Temperature profile reconstructed");
     } catch (e) {
       toast.error("Network error during reconstruction");
     } finally {
