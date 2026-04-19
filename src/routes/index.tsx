@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { sampleShipments } from "@/lib/sampleShipments";
 import { computeIntegrity } from "@/lib/integrityScore";
-import { Snowflake, ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Truck, Thermometer } from "lucide-react";
+import { ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Thermometer, Calculator, Map as MapIcon, LineChart, Info, LayoutDashboard } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/")({
@@ -41,12 +41,6 @@ function Dashboard() {
     }),
   }));
 
-  const stats = {
-    total: scored.length,
-    safe: scored.filter((s) => s.result.status === "Safe").length,
-    warn: scored.filter((s) => s.result.status === "Warning").length,
-    unsafe: scored.filter((s) => s.result.status === "Unsafe").length,
-  };
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-12 relative">
@@ -61,12 +55,11 @@ function Dashboard() {
         className="mb-12"
       >
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 mt-4 text-foreground">
+          CryoTrace
+        </h1>
+        <p className="text-2xl md:text-3xl font-bold tracking-tight max-w-2xl text-foreground">
           Reconstruct the journey.<br />
           <span className="text-primary">Audit the integrity.</span>
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl">
-          CryoTrace fuses sparse sensor logs, GPS traces, and ambient climate data to reconstruct the likely
-          temperature history of every pharmaceutical shipment — and flags batches that need inspection.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <Link
@@ -84,24 +77,29 @@ function Dashboard() {
         </div>
       </motion.div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      {/* Quick Nav */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
         {[
-          { label: "Active shipments", value: stats.total, icon: Truck, color: "text-primary" },
-          { label: "Safe batches", value: stats.safe, icon: ShieldCheck, color: "text-safe" },
-          { label: "Needs review", value: stats.warn, icon: AlertTriangle, color: "text-warning" },
-          { label: "Compromised", value: stats.unsafe, icon: ShieldAlert, color: "text-danger" },
+          { to: "/", label: "Dashboard", icon: LayoutDashboard },
+          { to: "/integrity", label: "Integrity Score", icon: Calculator },
+          { to: "/map", label: "Live", icon: MapIcon },
+          { to: "/graph", label: "Temp Graph", icon: LineChart },
+          { to: "/info", label: "Vaccine Info", icon: Info },
         ].map((s, i) => (
           <motion.div
             key={s.label}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 + i * 0.05 }}
-            className="bg-gradient-card border border-border rounded-2xl p-5 shadow-card"
           >
-            <s.icon className={`w-5 h-5 ${s.color} mb-3`} />
-            <div className="text-3xl font-bold tracking-tight text-foreground">{s.value}</div>
-            <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
+            <Link
+              to={s.to}
+              className="block bg-gradient-card border border-border rounded-2xl p-5 shadow-card hover:scale-[1.02] hover:border-primary/40 transition"
+            >
+              <s.icon className="w-5 h-5 text-primary mb-3" />
+              <div className="text-base font-bold tracking-tight text-foreground">{s.label}</div>
+              <div className="text-xs text-muted-foreground mt-0.5">Open tab</div>
+            </Link>
           </motion.div>
         ))}
       </div>
