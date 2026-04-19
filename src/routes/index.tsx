@@ -78,9 +78,8 @@ function Dashboard() {
       </motion.div>
 
       {/* Quick Nav */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         {[
-          { to: "/", label: "Dashboard", icon: LayoutDashboard },
           { to: "/integrity", label: "Integrity Score", icon: Calculator },
           { to: "/map", label: "Live", icon: MapIcon },
           { to: "/graph", label: "Temp Graph", icon: LineChart },
@@ -98,7 +97,6 @@ function Dashboard() {
             >
               <s.icon className="w-5 h-5 text-primary mb-3" />
               <div className="text-base font-bold tracking-tight text-foreground">{s.label}</div>
-              <div className="text-xs text-muted-foreground mt-0.5">Open tab</div>
             </Link>
           </motion.div>
         ))}
