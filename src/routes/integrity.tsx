@@ -45,40 +45,7 @@ function IntegrityPage() {
     [data, safeMin, safeMax, idleTime, insulation]
   );
 
-  const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    Papa.parse(file, {
-      header: true,
-      dynamicTyping: true,
-      skipEmptyLines: true,
-      complete: (res) => {
-        try {
-          const rows = (res.data as any[])
-            .map((r) => {
-              const inside = r.inside_temp ?? r.internal_temp ?? r.temperature ?? r.temp;
-              const outside = r.outside_temp ?? r.ambient_temp ?? r.external_temp ?? inside;
-              const ts = r.timestamp ?? r.time ?? r.date;
-              if (inside === undefined || inside === null) return null;
-              return {
-                timestamp: ts,
-                inside_temp: Number(inside),
-                outside_temp: Number(outside),
-              } as TimePoint;
-            })
-            .filter(Boolean) as TimePoint[];
-          if (rows.length === 0) {
-            toast.error("No valid rows found. Need columns like inside_temp, outside_temp, timestamp.");
-            return;
-          }
-          setData(rows);
-          toast.success(`Loaded ${rows.length} sensor readings`);
-        } catch {
-          toast.error("Failed to parse CSV");
-        }
-      },
-    });
-  };
+  // CSV upload removed — using AI reconstruction instead.
 
   const reconstructAI = async () => {
     setAiLoading(true);
