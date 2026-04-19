@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { sampleShipments } from "@/lib/sampleShipments";
 import { motion } from "framer-motion";
 import { Truck, MapPin, Snowflake, Pause, Play, RotateCcw } from "lucide-react";
+import indiaMap from "@/assets/india-map.png";
 
 export const Route = createFileRoute("/map")({
   component: MapPage,
@@ -14,30 +15,36 @@ export const Route = createFileRoute("/map")({
   }),
 });
 
-// Real India outline (simplified from natural-earth) — viewBox 0 0 1000 1100
-// Coordinates: lon 68→97 maps to x 0→1000; lat 37→6 maps to y 0→1100
-// Includes Jammu & Kashmir (top), NE states, peninsular tip.
-const INDIA_PATH = "M 230 95 L 255 75 L 285 60 L 320 50 L 360 60 L 395 85 L 425 105 L 415 135 L 395 155 L 410 180 L 445 175 L 480 155 L 515 145 L 550 165 L 585 175 L 620 165 L 655 175 L 690 195 L 720 215 L 755 220 L 790 215 L 820 235 L 855 250 L 880 275 L 895 305 L 905 340 L 895 370 L 870 380 L 845 360 L 820 365 L 810 395 L 830 425 L 855 450 L 870 485 L 855 510 L 825 510 L 795 495 L 770 505 L 745 530 L 725 565 L 705 600 L 680 635 L 655 670 L 625 705 L 600 745 L 580 790 L 560 835 L 535 875 L 500 905 L 460 920 L 420 905 L 385 875 L 360 830 L 345 780 L 345 730 L 360 685 L 385 645 L 400 605 L 385 575 L 360 555 L 330 540 L 305 515 L 285 485 L 270 450 L 260 415 L 250 380 L 240 345 L 230 310 L 220 275 L 215 240 L 220 205 L 225 170 L 230 135 Z";
+// Calibrated pixel coordinates on the india-map.png (viewBox 0 0 1000 1000)
+// Tuned to the uploaded outline (Kashmir at top, NE states upper-right, Kanyakumari at bottom)
+const CITY_XY: Record<string, [number, number]> = {
+  Srinagar:    [310, 130],
+  Delhi:       [395, 270],
+  Mumbai:      [330, 600],
+  Pune:        [355, 625],
+  Ahmedabad:   [305, 490],
+  Bhopal:      [435, 470],
+  Hyderabad:   [475, 640],
+  Bengaluru:   [445, 745],
+  Chennai:     [515, 760],
+  Kolkata:     [655, 510],
+  Guwahati:    [770, 410],
+};
 
-// Convert lon/lat to SVG x/y on the 1000x1100 viewBox
-function project(lon: number, lat: number): [number, number] {
-  const x = ((lon - 68) / (97 - 68)) * 1000;
-  const y = ((37 - lat) / (37 - 6)) * 1100;
-  return [x, y];
+function cityXY(name: string, fallback: [number, number]): [number, number] {
+  return CITY_XY[name] ?? fallback;
 }
 
-// Smooth cubic Bezier route between two points
 function smoothPath(a: [number, number], b: [number, number]) {
   const [x1, y1] = a;
   const [x2, y2] = b;
   const dx = x2 - x1;
   const dy = y2 - y1;
-  // gentle curve perpendicular to the route
   const perp = { x: -dy, y: dx };
   const len = Math.sqrt(perp.x * perp.x + perp.y * perp.y) || 1;
   const nx = perp.x / len;
   const ny = perp.y / len;
-  const amp = Math.min(60, len * 0.18);
+  const amp = Math.min(50, len * 0.15);
   const c1x = x1 + dx * 0.35 + nx * amp;
   const c1y = y1 + dy * 0.35 + ny * amp;
   const c2x = x1 + dx * 0.65 + nx * amp;
@@ -63,10 +70,10 @@ function MapPage() {
   const shipment = sampleShipments[activeIdx];
 
   const { originXY, destXY, route } = useMemo(() => {
-    const o = project(shipment.origin_lon, shipment.origin_lat);
-    const d = project(shipment.dest_lon, shipment.dest_lat);
+    const o = cityXY(shipment.origin, [400, 400]);
+    const d = cityXY(shipment.destination, [500, 500]);
     return { originXY: o, destXY: d, route: smoothPath(o, d) };
-  }, [activeIdx]);
+  }, [activeIdx, shipment.origin, shipment.destination]);
 
   const pos = pointAt(route.ctrl, t);
 
@@ -89,23 +96,31 @@ function MapPage() {
         </div>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Live Tracker</h1>
-          <p className="text-sm text-muted-foreground">Real-time shipment positions on the India route network.</p>
+          <p className="text-sm text-muted-foreground">Real-time shipment positions across the India route network.</p>
         </div>
       </div>
 
       <div className="grid lg:grid-cols-4 gap-6 mt-8">
         {/* Map */}
         <div className="lg:col-span-3 relative">
-          <div className="rounded-2xl overflow-hidden border border-border shadow-card relative aspect-[10/11] bg-gradient-to-br from-[oklch(0.97_0.02_240)] to-[oklch(0.94_0.04_280)]">
-            <svg viewBox="0 0 1000 1100" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
+          <div
+            className="rounded-2xl overflow-hidden border border-border shadow-card relative aspect-square"
+            style={{ background: "linear-gradient(135deg, oklch(0.42 0.18 250), oklch(0.32 0.16 258))" }}
+          >
+            {/* India outline image as base layer */}
+            <img
+              src={indiaMap}
+              alt="India outline map"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none"
+              draggable={false}
+            />
+
+            {/* SVG overlay for routes, markers, and the truck */}
+            <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 w-full h-full">
               <defs>
-                <linearGradient id="indiaFill" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="oklch(0.96 0.04 280)" />
-                  <stop offset="100%" stopColor="oklch(0.92 0.06 320)" />
-                </linearGradient>
                 <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="oklch(0.58 0.24 285)" />
-                  <stop offset="100%" stopColor="oklch(0.65 0.27 340)" />
+                  <stop offset="0%" stopColor="oklch(0.55 0.2 250)" />
+                  <stop offset="100%" stopColor="oklch(0.65 0.18 230)" />
                 </linearGradient>
                 <filter id="glow">
                   <feGaussianBlur stdDeviation="3" result="blur" />
@@ -116,25 +131,8 @@ function MapPage() {
                 </filter>
               </defs>
 
-              {/* India landmass */}
-              <path
-                d={INDIA_PATH}
-                fill="url(#indiaFill)"
-                stroke="oklch(0.45 0.1 285)"
-                strokeWidth={2.5}
-                strokeLinejoin="round"
-              />
-
-              {/* Subtle grid lines (lat) */}
-              {[10, 15, 20, 25, 30, 35].map((lat) => {
-                const y = ((37 - lat) / 31) * 1100;
-                return (
-                  <line key={lat} x1={0} y1={y} x2={1000} y2={y} stroke="oklch(0.5 0.05 285 / 0.08)" strokeDasharray="3 6" />
-                );
-              })}
-
               {/* Route shadow */}
-              <path d={route.d} fill="none" stroke="oklch(0.18 0.03 270 / 0.15)" strokeWidth={8} strokeLinecap="round" />
+              <path d={route.d} fill="none" stroke="oklch(0.18 0.04 250 / 0.25)" strokeWidth={8} strokeLinecap="round" />
               {/* Route */}
               <path
                 d={route.d}
@@ -142,14 +140,13 @@ function MapPage() {
                 stroke="url(#routeGrad)"
                 strokeWidth={4}
                 strokeLinecap="round"
-                strokeDasharray="0"
                 filter="url(#glow)"
               />
               {/* Animated dashed overlay */}
               <path
                 d={route.d}
                 fill="none"
-                stroke="oklch(1 0 0 / 0.85)"
+                stroke="oklch(1 0 0 / 0.9)"
                 strokeWidth={1.5}
                 strokeLinecap="round"
                 strokeDasharray="6 10"
@@ -159,31 +156,31 @@ function MapPage() {
 
               {/* Origin marker */}
               <g>
-                <circle cx={originXY[0]} cy={originXY[1]} r={14} fill="oklch(0.68 0.2 155 / 0.25)" />
-                <circle cx={originXY[0]} cy={originXY[1]} r={7} fill="oklch(0.68 0.2 155)" stroke="white" strokeWidth={2.5} />
+                <circle cx={originXY[0]} cy={originXY[1]} r={14} fill="oklch(0.68 0.2 155 / 0.3)" />
+                <circle cx={originXY[0]} cy={originXY[1]} r={7} fill="oklch(0.62 0.18 155)" stroke="white" strokeWidth={2.5} />
               </g>
               {/* Destination marker */}
               <g>
-                <circle cx={destXY[0]} cy={destXY[1]} r={14} fill="oklch(0.63 0.25 22 / 0.25)" />
-                <circle cx={destXY[0]} cy={destXY[1]} r={7} fill="oklch(0.63 0.25 22)" stroke="white" strokeWidth={2.5} />
+                <circle cx={destXY[0]} cy={destXY[1]} r={14} fill="oklch(0.62 0.22 25 / 0.3)" />
+                <circle cx={destXY[0]} cy={destXY[1]} r={7} fill="oklch(0.6 0.22 25)" stroke="white" strokeWidth={2.5} />
               </g>
 
-              {/* City labels in SVG so they scale */}
-              <g fontFamily="Space Grotesk, sans-serif" fontSize={18} fontWeight={600}>
-                <rect x={originXY[0] - 50} y={originXY[1] - 38} width={100} height={20} rx={5} fill="white" stroke="oklch(0.68 0.2 155)" strokeWidth={1.5} />
-                <text x={originXY[0]} y={originXY[1] - 24} textAnchor="middle" fill="oklch(0.3 0.05 270)">{shipment.origin}</text>
-                <rect x={destXY[0] - 50} y={destXY[1] - 38} width={100} height={20} rx={5} fill="white" stroke="oklch(0.63 0.25 22)" strokeWidth={1.5} />
-                <text x={destXY[0]} y={destXY[1] - 24} textAnchor="middle" fill="oklch(0.3 0.05 270)">{shipment.destination}</text>
+              {/* City labels */}
+              <g fontFamily="Space Grotesk, sans-serif" fontSize={18} fontWeight={700}>
+                <rect x={originXY[0] - 52} y={originXY[1] - 40} width={104} height={22} rx={6} fill="white" stroke="oklch(0.62 0.18 155)" strokeWidth={1.5} />
+                <text x={originXY[0]} y={originXY[1] - 25} textAnchor="middle" fill="oklch(0.22 0.08 255)">{shipment.origin}</text>
+                <rect x={destXY[0] - 52} y={destXY[1] - 40} width={104} height={22} rx={6} fill="white" stroke="oklch(0.6 0.22 25)" strokeWidth={1.5} />
+                <text x={destXY[0]} y={destXY[1] - 25} textAnchor="middle" fill="oklch(0.22 0.08 255)">{shipment.destination}</text>
               </g>
 
-              {/* Truck icon at position */}
+              {/* Truck at position */}
               <g transform={`translate(${pos.x}, ${pos.y}) rotate(${pos.angle})`}>
-                <circle r={22} fill="oklch(0.58 0.24 285 / 0.2)">
+                <circle r={22} fill="oklch(0.55 0.2 250 / 0.25)">
                   <animate attributeName="r" values="18;26;18" dur="1.6s" repeatCount="indefinite" />
                 </circle>
-                <circle r={14} fill="white" stroke="oklch(0.58 0.24 285)" strokeWidth={2.5} />
-                <g transform="rotate(0)">
-                  <rect x={-9} y={-5} width={18} height={10} rx={1.5} fill="oklch(0.58 0.24 285)" />
+                <circle r={14} fill="white" stroke="oklch(0.4 0.2 250)" strokeWidth={2.5} />
+                <g>
+                  <rect x={-9} y={-5} width={18} height={10} rx={1.5} fill="oklch(0.4 0.2 250)" />
                   <rect x={-7} y={-3.5} width={14} height={3} fill="white" opacity={0.9} />
                 </g>
               </g>
