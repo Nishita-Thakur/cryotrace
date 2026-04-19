@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { sampleShipments } from "@/lib/sampleShipments";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid, Legend, Area, AreaChart } from "recharts";
-import { LineChart as LineIcon } from "lucide-react";
+import { LineChart as LineIcon, Sparkles, Wand2, Loader2, AlertCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/graph")({
   component: GraphPage,
