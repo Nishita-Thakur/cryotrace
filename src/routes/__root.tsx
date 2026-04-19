@@ -1,5 +1,5 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts, useLocation } from "@tanstack/react-router";
-import { Snowflake, Calculator, Map as MapIcon, LineChart, Info } from "lucide-react";
+import { Thermometer, Calculator, Map as MapIcon, LineChart, Info, LayoutDashboard } from "lucide-react";
 
 import appCss from "../styles.css?url";
 
