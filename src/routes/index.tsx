@@ -60,9 +60,9 @@ function Dashboard() {
         transition={{ duration: 0.5 }}
         className="mb-12"
       >
-        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 mt-4 text-foreground">
+        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 mt-4 text-foreground leading-[1.15] pb-2">
           Reconstruct the journey.<br />
-          <span className="bg-gradient-vibrant bg-clip-text text-transparent">Audit the integrity.</span>
+          <span className="bg-gradient-vibrant bg-clip-text text-transparent inline-block pb-2">Audit the integrity.</span>
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
           CryoTrace fuses sparse sensor logs, GPS traces, and ambient climate data to reconstruct the likely
