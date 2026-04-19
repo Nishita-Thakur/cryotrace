@@ -19,17 +19,17 @@ export const Route = createFileRoute("/map")({
 // Tuned to the uploaded outline (Kashmir at top, NE states upper-right, Kanyakumari at bottom)
 // Calibrated against the white India outline in india-map.png (rendered at viewBox 0 0 1000 1000)
 const CITY_XY: Record<string, [number, number]> = {
-  Srinagar:    [383, 117],
-  Delhi:       [438, 359],
-  Ahmedabad:   [281, 500],
-  Bhopal:      [453, 500],
-  Mumbai:      [305, 641],
-  Pune:        [344, 648],
-  Hyderabad:   [523, 641],
-  Bengaluru:   [516, 797],
-  Chennai:     [594, 797],
-  Kolkata:     [727, 547],
-  Guwahati:    [875, 422],
+  Srinagar:    [278, 113],
+  Delhi:       [345, 284],
+  Ahmedabad:   [217, 459],
+  Bhopal:      [351, 452],
+  Mumbai:      [225, 583],
+  Pune:        [252, 600],
+  Hyderabad:   [381, 636],
+  Bengaluru:   [356, 774],
+  Chennai:     [430, 771],
+  Kolkata:     [655, 474],
+  Guwahati:    [749, 362],
 };
 
 function cityXY(name: string, fallback: [number, number]): [number, number] {

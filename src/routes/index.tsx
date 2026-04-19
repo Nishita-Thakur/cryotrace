@@ -43,9 +43,9 @@ function Dashboard() {
 
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-12 relative">
-      {/* Aurora background */}
-      <div className="absolute inset-0 bg-gradient-aurora pointer-events-none -z-10" />
+    <div className="relative -mx-6 -my-0" style={{ background: "#D1E3FF" }}>
+      <div className="max-w-7xl mx-auto px-6 py-12 relative">
+      <div className="absolute inset-0 pointer-events-none -z-10" style={{ background: "#D1E3FF" }} />
 
       {/* Hero */}
       <motion.div
