@@ -210,6 +210,51 @@ function GraphPage() {
           )}
         </div>
 
+        {reconstructed && (
+          <div className="mt-6 bg-card border border-border rounded-xl p-5">
+            <div className="flex items-baseline justify-between mb-3">
+              <h4 className="font-bold text-sm">Reconstructed Gap — Zoomed View</h4>
+              <span className="text-xs text-muted-foreground font-mono">index {gapStart} → {gapEnd}</span>
+            </div>
+            <div className="h-64">
+              <ResponsiveContainer>
+                <LineChart
+                  data={(() => {
+                    const recMap = new Map(reconstructed.map((r) => [r.i, r.inside_temp]));
+                    const lo = Math.max(0, gapStart - 2);
+                    const hi = Math.min(s.data.length - 1, gapEnd + 2);
+                    return Array.from({ length: hi - lo + 1 }, (_, k) => {
+                      const i = lo + k;
+                      const inGap = i >= gapStart && i <= gapEnd;
+                      return {
+                        i,
+                        sensor: inGap ? null : s.data[i].inside_temp,
+                        ai: recMap.has(i) ? recMap.get(i)! : (i === gapStart - 1 || i === gapEnd + 1 ? s.data[i].inside_temp : null),
+                        outside: s.data[i].outside_temp,
+                      };
+                    });
+                  })()}
+                  margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
+                >
+                  <CartesianGrid stroke="oklch(0.92 0.01 240)" strokeDasharray="3 3" />
+                  <XAxis dataKey="i" stroke="oklch(0.5 0.02 240)" fontSize={10} />
+                  <YAxis stroke="oklch(0.5 0.02 240)" fontSize={11} domain={["dataMin - 1", "dataMax + 1"]} />
+                  <Tooltip contentStyle={{ background: "white", border: "1px solid oklch(0.92 0.01 240)", borderRadius: 8, fontSize: 12 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <ReferenceArea y1={s.safe_temp_min} y2={s.safe_temp_max} fill="oklch(0.65 0.16 155)" fillOpacity={0.1} />
+                  <ReferenceArea x1={gapStart} x2={gapEnd} fill="oklch(0.62 0.22 295)" fillOpacity={0.08} />
+                  <Line type="monotone" dataKey="sensor" stroke="oklch(0.55 0.18 220)" strokeWidth={2.5} dot={{ r: 3 }} name="Known sensor °C" connectNulls={false} />
+                  <Line type="monotone" dataKey="ai" stroke="oklch(0.62 0.22 295)" strokeWidth={3} strokeDasharray="6 3" dot={{ r: 4 }} name="AI reconstructed °C" connectNulls={true} />
+                  <Line type="monotone" dataKey="outside" stroke="oklch(0.78 0.16 75)" strokeWidth={1.5} dot={false} name="Outside °C" strokeDasharray="3 3" />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">
+              Purple dashed = AI-modeled rise/fall through the dark window, anchored to the last known sensor reading on each side.
+            </p>
+          </div>
+        )}
+
         {reasoning && (
           <div className="mt-4 p-4 rounded-lg bg-primary/5 border border-primary/20 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
