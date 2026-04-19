@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { sampleShipments } from "@/lib/sampleShipments";
 import { computeIntegrity } from "@/lib/integrityScore";
-import { Snowflake, ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Truck, Thermometer } from "lucide-react";
+import { ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Thermometer, Calculator, Map as MapIcon, LineChart, Info, LayoutDashboard } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/")({
