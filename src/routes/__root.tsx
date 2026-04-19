@@ -69,7 +69,7 @@ function RootComponent() {
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-9 h-9 rounded-lg bg-gradient-vibrant flex items-center justify-center shadow-vibrant group-hover:scale-105 transition-transform">
-              <Snowflake className="w-5 h-5 text-primary-foreground" strokeWidth={2.5} />
+              <Thermometer className="w-5 h-5 text-primary-foreground" strokeWidth={2.5} />
             </div>
             <div className="leading-tight">
               <div className="font-bold text-foreground tracking-tight">CryoTrace</div>
