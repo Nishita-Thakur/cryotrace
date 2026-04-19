@@ -8,7 +8,7 @@ import { Calculator, Sparkles, Upload, Loader2, ShieldCheck, AlertTriangle, Shie
 import { toast } from "sonner";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid } from "recharts";
 
-export const Route = createFileRoute("/_app/integrity")({
+export const Route = createFileRoute("/integrity")({
   component: IntegrityPage,
   head: () => ({
     meta: [

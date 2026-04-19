@@ -4,7 +4,7 @@ import { sampleShipments } from "@/lib/sampleShipments";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid, Legend, Area, AreaChart } from "recharts";
 import { LineChart as LineIcon } from "lucide-react";
 
-export const Route = createFileRoute("/_app/graph")({
+export const Route = createFileRoute("/graph")({
   component: GraphPage,
   head: () => ({
     meta: [

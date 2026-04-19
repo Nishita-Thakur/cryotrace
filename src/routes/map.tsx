@@ -4,7 +4,7 @@ import { sampleShipments } from "@/lib/sampleShipments";
 import { motion } from "framer-motion";
 import { Truck, MapPin, Snowflake, Pause, Play, RotateCcw } from "lucide-react";
 
-export const Route = createFileRoute("/_app/map")({
+export const Route = createFileRoute("/map")({
   component: MapPage,
   head: () => ({
     meta: [

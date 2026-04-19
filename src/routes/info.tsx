@@ -3,7 +3,7 @@ import { useState } from "react";
 import { vaccineInfo } from "@/lib/sampleShipments";
 import { Search, Info, Snowflake, Thermometer } from "lucide-react";
 
-export const Route = createFileRoute("/_app/info")({
+export const Route = createFileRoute("/info")({
   component: InfoPage,
   head: () => ({
     meta: [
