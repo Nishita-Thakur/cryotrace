@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { sampleShipments } from "@/lib/sampleShipments";
 import { computeIntegrity } from "@/lib/integrityScore";
-import { Snowflake, ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Activity, Truck, Thermometer } from "lucide-react";
+import { Snowflake, ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Truck, Thermometer } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/")({
   component: Dashboard,
   head: () => ({
     meta: [
-      { title: "ChainGuard — Cold Chain Integrity Auditor" },
+      { title: "CryoTrace — Cold Chain Integrity Auditor" },
       { name: "description", content: "Reconstruct vaccine shipment temperature history and compute product integrity scores from sparse sensor logs." },
     ],
   }),
@@ -49,7 +49,10 @@ function Dashboard() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-12">
+    <div className="max-w-7xl mx-auto px-6 py-12 relative">
+      {/* Aurora background */}
+      <div className="absolute inset-0 bg-gradient-aurora pointer-events-none -z-10" />
+
       {/* Hero */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -57,29 +60,33 @@ function Dashboard() {
         transition={{ duration: 0.5 }}
         className="mb-12"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/60 text-accent-foreground text-xs font-medium mb-5">
-          <Activity className="w-3 h-3" /> Live integrity monitoring
+        <div className="inline-flex items-center gap-2 mb-5">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-magenta opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-magenta" />
+          </span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-magenta">Live integrity monitoring</span>
         </div>
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">
           Reconstruct the journey.<br />
-          <span className="bg-gradient-primary bg-clip-text text-transparent">Audit the integrity.</span>
+          <span className="bg-gradient-vibrant bg-clip-text text-transparent">Audit the integrity.</span>
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          ChainGuard fuses sparse sensor logs, GPS traces, and ambient climate data to reconstruct the likely
+          CryoTrace fuses sparse sensor logs, GPS traces, and ambient climate data to reconstruct the likely
           temperature history of every pharmaceutical shipment — and flags batches that need inspection.
         </p>
         <div className="flex flex-wrap gap-3 mt-6">
           <Link
             to="/integrity"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold shadow-soft hover:opacity-90 transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-vibrant text-primary-foreground font-semibold shadow-vibrant hover:scale-[1.02] transition"
           >
             Open Score Engine <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/map"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-muted text-foreground font-semibold border border-border hover:bg-accent transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-card text-foreground font-semibold border border-border hover:bg-accent transition"
           >
-            View Live Truck
+            View Live Tracker
           </Link>
         </div>
       </motion.div>

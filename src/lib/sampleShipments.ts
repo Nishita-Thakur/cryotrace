@@ -7,8 +7,10 @@ export type Shipment = {
   vaccine: string;
   origin: string;
   destination: string;
-  origin_coords: [number, number]; // x%, y% on map
-  destination_coords: [number, number];
+  origin_lon: number;
+  origin_lat: number;
+  dest_lon: number;
+  dest_lat: number;
   safe_temp_min: number;
   safe_temp_max: number;
   insulation_quality: InsulationQuality;
@@ -44,16 +46,16 @@ function gen(
   return out;
 }
 
+// Real geographic coordinates (lon, lat) for Indian cities — including J&K route
 export const sampleShipments: Shipment[] = [
   {
     id: "SHP-1041",
     vaccine: "Pfizer-BioNTech COVID-19",
-    origin: "Mumbai, IN",
-    destination: "Delhi, IN",
-    origin_coords: [20, 65],
-    destination_coords: [55, 30],
-    safe_temp_min: -80,
-    safe_temp_max: -60,
+    origin: "Mumbai",
+    destination: "Delhi",
+    origin_lon: 72.87, origin_lat: 19.07,
+    dest_lon: 77.21, dest_lat: 28.61,
+    safe_temp_min: -80, safe_temp_max: -60,
     insulation_quality: "high",
     idle_time: 1.5,
     data: gen(-70, 28, 24, "2025-01-12T06:00:00Z", 1.5),
@@ -62,12 +64,11 @@ export const sampleShipments: Shipment[] = [
   {
     id: "SHP-2087",
     vaccine: "Moderna mRNA-1273",
-    origin: "Chennai, IN",
-    destination: "Bengaluru, IN",
-    origin_coords: [60, 80],
-    destination_coords: [40, 70],
-    safe_temp_min: -25,
-    safe_temp_max: -15,
+    origin: "Chennai",
+    destination: "Bengaluru",
+    origin_lon: 80.27, origin_lat: 13.08,
+    dest_lon: 77.59, dest_lat: 12.97,
+    safe_temp_min: -25, safe_temp_max: -15,
     insulation_quality: "medium",
     idle_time: 3,
     data: gen(-20, 32, 18, "2025-02-03T08:00:00Z", 1.2, { at: 9, amount: 8, duration: 4 }),
@@ -76,12 +77,11 @@ export const sampleShipments: Shipment[] = [
   {
     id: "SHP-3155",
     vaccine: "AstraZeneca Covishield",
-    origin: "Hyderabad, IN",
-    destination: "Kolkata, IN",
-    origin_coords: [50, 60],
-    destination_coords: [80, 35],
-    safe_temp_min: 2,
-    safe_temp_max: 8,
+    origin: "Hyderabad",
+    destination: "Kolkata",
+    origin_lon: 78.49, origin_lat: 17.39,
+    dest_lon: 88.36, dest_lat: 22.57,
+    safe_temp_min: 2, safe_temp_max: 8,
     insulation_quality: "medium",
     idle_time: 2,
     data: gen(5, 30, 20, "2025-02-15T05:00:00Z", 0.8),
@@ -90,12 +90,11 @@ export const sampleShipments: Shipment[] = [
   {
     id: "SHP-4291",
     vaccine: "Insulin Glargine",
-    origin: "Pune, IN",
-    destination: "Ahmedabad, IN",
-    origin_coords: [25, 55],
-    destination_coords: [15, 40],
-    safe_temp_min: 2,
-    safe_temp_max: 8,
+    origin: "Pune",
+    destination: "Ahmedabad",
+    origin_lon: 73.86, origin_lat: 18.52,
+    dest_lon: 72.57, dest_lat: 23.02,
+    safe_temp_min: 2, safe_temp_max: 8,
     insulation_quality: "low",
     idle_time: 6,
     data: gen(7, 38, 30, "2025-03-01T07:00:00Z", 1.5, { at: 14, amount: 12, duration: 8 }),
@@ -104,26 +103,24 @@ export const sampleShipments: Shipment[] = [
   {
     id: "SHP-5320",
     vaccine: "Rabies Vaccine (Verorab)",
-    origin: "Jaipur, IN",
-    destination: "Lucknow, IN",
-    origin_coords: [35, 35],
-    destination_coords: [60, 28],
-    safe_temp_min: 2,
-    safe_temp_max: 8,
+    origin: "Delhi",
+    destination: "Srinagar",
+    origin_lon: 77.21, origin_lat: 28.61,
+    dest_lon: 74.79, dest_lat: 34.08,
+    safe_temp_min: 2, safe_temp_max: 8,
     insulation_quality: "high",
     idle_time: 1,
-    data: gen(4, 26, 16, "2025-03-10T06:30:00Z", 0.6),
+    data: gen(4, 18, 16, "2025-03-10T06:30:00Z", 0.6),
     status_hint: "ok",
   },
   {
     id: "SHP-6418",
     vaccine: "Hepatitis B (Engerix-B)",
-    origin: "Bhopal, IN",
-    destination: "Nagpur, IN",
-    origin_coords: [40, 50],
-    destination_coords: [50, 58],
-    safe_temp_min: 2,
-    safe_temp_max: 8,
+    origin: "Bhopal",
+    destination: "Guwahati",
+    origin_lon: 77.41, origin_lat: 23.26,
+    dest_lon: 91.74, dest_lat: 26.14,
+    safe_temp_min: 2, safe_temp_max: 8,
     insulation_quality: "medium",
     idle_time: 4,
     data: gen(6, 36, 22, "2025-03-22T09:00:00Z", 1.1, { at: 8, amount: 5, duration: 6 }),

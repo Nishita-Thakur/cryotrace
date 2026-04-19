@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import Papa from "papaparse";
 import { computeIntegrity, type TimePoint, type InsulationQuality } from "@/lib/integrityScore";
 import { sampleShipments } from "@/lib/sampleShipments";
-import { Calculator, Sparkles, Upload, Loader2, ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
+import { Calculator, Sparkles, Loader2, ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceArea, CartesianGrid } from "recharts";
 
@@ -12,7 +11,7 @@ export const Route = createFileRoute("/integrity")({
   component: IntegrityPage,
   head: () => ({
     meta: [
-      { title: "Integrity Score Engine — ChainGuard" },
+      { title: "Integrity Score Engine — CryoTrace" },
       { name: "description", content: "Compute pharmaceutical cold-chain safety scores from sensor data, with AI-reconstructed ambient climate." },
     ],
   }),
@@ -45,40 +44,7 @@ function IntegrityPage() {
     [data, safeMin, safeMax, idleTime, insulation]
   );
 
-  const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    Papa.parse(file, {
-      header: true,
-      dynamicTyping: true,
-      skipEmptyLines: true,
-      complete: (res) => {
-        try {
-          const rows = (res.data as any[])
-            .map((r) => {
-              const inside = r.inside_temp ?? r.internal_temp ?? r.temperature ?? r.temp;
-              const outside = r.outside_temp ?? r.ambient_temp ?? r.external_temp ?? inside;
-              const ts = r.timestamp ?? r.time ?? r.date;
-              if (inside === undefined || inside === null) return null;
-              return {
-                timestamp: ts,
-                inside_temp: Number(inside),
-                outside_temp: Number(outside),
-              } as TimePoint;
-            })
-            .filter(Boolean) as TimePoint[];
-          if (rows.length === 0) {
-            toast.error("No valid rows found. Need columns like inside_temp, outside_temp, timestamp.");
-            return;
-          }
-          setData(rows);
-          toast.success(`Loaded ${rows.length} sensor readings`);
-        } catch {
-          toast.error("Failed to parse CSV");
-        }
-      },
-    });
-  };
+  // CSV upload removed — using AI reconstruction instead.
 
   const reconstructAI = async () => {
     setAiLoading(true);
@@ -105,7 +71,7 @@ function IntegrityPage() {
       }));
       setData(points);
       setAiSummary(json.summary || "");
-      toast.success("Temperature profile reconstructed via Gemini");
+      toast.success("Temperature profile reconstructed");
     } catch (e) {
       toast.error("Network error during reconstruction");
     } finally {
@@ -157,7 +123,7 @@ function IntegrityPage() {
                   <h3 className="font-bold">AI Temperature Reconstruction</h3>
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Gemini estimates the ambient + inside temperature profile for the route.
+                  Estimates the ambient + inside temperature profile for the route using AI.
                 </p>
               </div>
             </div>
@@ -178,10 +144,10 @@ function IntegrityPage() {
             <button
               onClick={reconstructAI}
               disabled={aiLoading}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold shadow-soft hover:opacity-90 disabled:opacity-50"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-vibrant text-primary-foreground font-semibold shadow-vibrant hover:scale-[1.02] transition disabled:opacity-50"
             >
               {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              Reconstruct with Gemini
+              {aiLoading ? "Reconstructing…" : "Reconstruct Temperature Profile"}
             </button>
             {aiSummary && (
               <div className="mt-3 p-3 rounded-lg bg-accent/40 text-sm text-accent-foreground border border-border">
@@ -223,13 +189,9 @@ function IntegrityPage() {
                   {s.id}
                 </button>
               ))}
-              <label className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-foreground text-background text-xs font-semibold cursor-pointer hover:opacity-90">
-                <Upload className="w-3 h-3" /> Upload CSV
-                <input type="file" accept=".csv" onChange={handleUpload} className="hidden" />
-              </label>
             </div>
             <p className="text-[11px] text-muted-foreground mt-2">
-              CSV columns: <code className="font-mono">timestamp, inside_temp, outside_temp</code>
+              Use the AI reconstruction above to generate a fresh temperature profile for any route.
             </p>
           </div>
 

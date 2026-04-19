@@ -6,7 +6,7 @@ import appCss from "../styles.css?url";
 const tabs = [
   { to: "/", label: "Dashboard", icon: Snowflake },
   { to: "/integrity", label: "Integrity Score", icon: Calculator },
-  { to: "/map", label: "Live Truck", icon: MapIcon },
+  { to: "/map", label: "Live", icon: MapIcon },
   { to: "/graph", label: "Temp Graph", icon: LineChart },
   { to: "/info", label: "Vaccine Info", icon: Info },
 ];
@@ -32,7 +32,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ChainGuard — Cold Chain Integrity Auditor" },
+      { title: "CryoTrace — Cold Chain Integrity Auditor" },
       { name: "description", content: "Reconstruct vaccine shipment temperature history and compute pharmaceutical product integrity scores." },
     ],
     links: [
@@ -68,11 +68,11 @@ function RootComponent() {
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-xl border-b border-border">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-lg bg-gradient-primary flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 rounded-lg bg-gradient-vibrant flex items-center justify-center shadow-vibrant group-hover:scale-105 transition-transform">
               <Snowflake className="w-5 h-5 text-primary-foreground" strokeWidth={2.5} />
             </div>
             <div className="leading-tight">
-              <div className="font-bold text-foreground tracking-tight">ChainGuard</div>
+              <div className="font-bold text-foreground tracking-tight">CryoTrace</div>
               <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Cold Chain Auditor</div>
             </div>
           </Link>
@@ -118,7 +118,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <footer className="border-t border-border mt-20 py-6 text-center text-xs text-muted-foreground">
-        ChainGuard · Cold Chain Integrity Auditor for Pharmaceutical Distribution
+        CryoTrace · Cold Chain Integrity Auditor for Pharmaceutical Distribution
       </footer>
     </div>
   );
