@@ -4,7 +4,7 @@ import { Thermometer, Calculator, Map as MapIcon, LineChart, Info, LayoutDashboa
 import appCss from "../styles.css?url";
 
 const tabs = [
-  { to: "/", label: "Dashboard", icon: Snowflake },
+  { to: "/", label: "Dashboard", icon: LayoutDashboard },
   { to: "/integrity", label: "Integrity Score", icon: Calculator },
   { to: "/map", label: "Live", icon: MapIcon },
   { to: "/graph", label: "Temp Graph", icon: LineChart },
