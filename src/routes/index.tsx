@@ -4,7 +4,7 @@ import { computeIntegrity } from "@/lib/integrityScore";
 import { Snowflake, ShieldCheck, AlertTriangle, ShieldAlert, ArrowRight, Activity, Truck, Thermometer } from "lucide-react";
 import { motion } from "framer-motion";
 
-export const Route = createFileRoute("/_app/")({
+export const Route = createFileRoute("/")({
   component: Dashboard,
   head: () => ({
     meta: [
