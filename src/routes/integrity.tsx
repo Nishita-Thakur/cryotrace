@@ -124,7 +124,7 @@ function IntegrityPage() {
                   <h3 className="font-bold">AI Temperature Reconstruction</h3>
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Gemini estimates the ambient + inside temperature profile for the route.
+                  Estimates the ambient + inside temperature profile for the route using AI.
                 </p>
               </div>
             </div>
@@ -145,10 +145,10 @@ function IntegrityPage() {
             <button
               onClick={reconstructAI}
               disabled={aiLoading}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold shadow-soft hover:opacity-90 disabled:opacity-50"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-vibrant text-primary-foreground font-semibold shadow-vibrant hover:scale-[1.02] transition disabled:opacity-50"
             >
               {aiLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-              Reconstruct with Gemini
+              {aiLoading ? "Reconstructing…" : "Reconstruct Temperature Profile"}
             </button>
             {aiSummary && (
               <div className="mt-3 p-3 rounded-lg bg-accent/40 text-sm text-accent-foreground border border-border">
@@ -190,13 +190,9 @@ function IntegrityPage() {
                   {s.id}
                 </button>
               ))}
-              <label className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-foreground text-background text-xs font-semibold cursor-pointer hover:opacity-90">
-                <Upload className="w-3 h-3" /> Upload CSV
-                <input type="file" accept=".csv" onChange={handleUpload} className="hidden" />
-              </label>
             </div>
             <p className="text-[11px] text-muted-foreground mt-2">
-              CSV columns: <code className="font-mono">timestamp, inside_temp, outside_temp</code>
+              Use the AI reconstruction above to generate a fresh temperature profile for any route.
             </p>
           </div>
 
